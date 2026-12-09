@@ -27,7 +27,9 @@ uv run python -m build
 
 **Release (from main, clean tree):**
 ```bash
-./release.sh 0.2.0
+./release.sh 0.2.1        # open version-bump PR (updates pyproject.toml + uv.lock)
+# After CI passes and the PR is merged:
+git pull origin main && ./release.sh --tag 0.2.1
 ```
 
 No linter or formatter is configured.
