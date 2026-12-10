@@ -209,7 +209,7 @@ def test_release_script_validation_guards(tmp_path: Path) -> None:
     # Missing uv when uv.lock exists
     no_uv_bin = tmp_path / "no_uv_bin"
     _install_mock_gh_and_uv(no_uv_bin, gh_log, uv_log=None)
-    for cmd_name in ("git", "bash", "sed", "grep", "head", "cat", "python3"):
+    for cmd_name in ("git", "bash", "dirname", "sed", "grep", "head", "cat", "python3"):
         found = shutil.which(cmd_name)
         if found:
             (no_uv_bin / cmd_name).symlink_to(found)
@@ -228,7 +228,7 @@ def test_release_script_validation_guards(tmp_path: Path) -> None:
     # Missing gh CLI
     no_gh_bin = tmp_path / "no_gh_bin"
     no_gh_bin.mkdir(parents=True, exist_ok=True)
-    for cmd_name in ("git", "bash", "sed", "grep", "head", "cat", "python3"):
+    for cmd_name in ("git", "bash", "dirname", "sed", "grep", "head", "cat", "python3"):
         found = shutil.which(cmd_name)
         if found:
             (no_gh_bin / cmd_name).symlink_to(found)
