@@ -19,10 +19,10 @@ jobs:
             adk-spec: "google-adk>=1.28.1,<2.0"
             firestore-spec: "google-cloud-firestore>=2.24.0,<3.0"
           - label: "oldest 2.x"
-            adk-spec: "google-adk==2.0.0"
+            adk-spec: "google-adk==2.7.0"
             firestore-spec: "google-cloud-firestore==2.24.0"
           - label: "latest 2.x"
-            adk-spec: "google-adk>=2.0.0,<3.0"
+            adk-spec: "google-adk>=2.7.0,<3.0"
             firestore-spec: "google-cloud-firestore>=2.24.0,<3.0"
 
     name: "test (${{ matrix.label }})"
